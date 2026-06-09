@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plaza Empresa Tuning | Blog de Accesorios para Vehículos y Motos</title>
+<meta name="description" content="Blog educativo sobre accesorios para vehículos y motos, tuning, mantenimiento y tecnología automotriz. Plaza Empresa Tuning.">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;800&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0c0c;
+  --surface:#141414;
+  --surface2:#1c1c1c;
+  --accent:#f5c500;
+  --accent2:#e05000;
+  --text:#e8e8e8;
+  --muted:#777;
+  --border:#2a2a2a;
+  --white:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Exo 2',sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.75;}
+
+#ck{position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#000;color:#fff;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:2px solid var(--accent);}
+#ck p{font-size:13px;flex:1;color:rgba(255,255,255,.7);}
+#ck span{color:var(--accent);cursor:pointer;text-decoration:underline;}
+.cb{padding:7px 20px;border:none;font-family:'Exo 2',sans-serif;font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border-radius:3px;}
+.cb-y{background:var(--accent);color:#000;}
+.cb-n{background:transparent;color:var(--muted);border:1px solid var(--border);}
+
+header{background:#000;position:sticky;top:0;z-index:100;border-bottom:2px solid var(--accent);}
+.hdr{max-width:1100px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:62px;}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.logo-ico{width:40px;height:40px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:20px;border-radius:4px;}
+.logo-name{font-family:'Exo 2',sans-serif;font-size:18px;font-weight:800;color:var(--white);letter-spacing:1px;text-transform:uppercase;}
+.logo-sub{font-size:10px;color:var(--accent);letter-spacing:2px;text-transform:uppercase;display:block;}
+nav a{font-size:12px;font-weight:600;color:rgba(255,255,255,.55);text-decoration:none;padding:6px 12px;letter-spacing:1px;text-transform:uppercase;transition:color .2s;}
+nav a:hover{color:var(--accent);}
+.ntog{display:none;background:none;border:none;color:#fff;font-size:22px;cursor:pointer;}
+
+.hero{background:#000;color:#fff;padding:80px 20px 70px;position:relative;overflow:hidden;border-bottom:1px solid var(--border);}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 40% at 50% 100%,rgba(245,197,0,.07) 0%,transparent 70%);}
+.hero::after{content:'🏎️';position:absolute;right:3%;top:15%;font-size:200px;opacity:.04;pointer-events:none;}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
+.hero-tag{font-family:'Roboto Mono',monospace;font-size:11px;color:var(--accent);margin-bottom:12px;letter-spacing:2px;}
+.hero h1{font-family:'Exo 2',sans-serif;font-size:56px;font-weight:800;line-height:1.05;letter-spacing:-1px;margin-bottom:16px;}
+.hero h1 span{color:var(--accent);}
+.hero p{font-size:15px;color:rgba(255,255,255,.55);font-weight:300;line-height:1.7;}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+.hg{background:var(--surface);padding:22px;text-align:center;border:1px solid var(--border);}
+.hn{font-family:'Exo 2',sans-serif;font-size:40px;font-weight:800;color:var(--accent);line-height:1;}
+.hl{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:4px;}
+
+.ad-w{max-width:1100px;margin:0 auto;padding:0 20px;}
+.ad{background:var(--surface);border:1px dashed var(--border);text-align:center;color:var(--muted);font-family:'Roboto Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;justify-content:center;}
+.ad-top{height:90px;margin:20px 0;}
+.ad-mid{height:90px;margin:28px 0;}
+.ad-sb{height:250px;margin-bottom:20px;}
+
+.main{max-width:1100px;margin:0 auto;padding:36px 20px;display:grid;grid-template-columns:1fr 280px;gap:36px;}
+
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:26px;}
+.filters span{font-family:'Roboto Mono',monospace;font-size:11px;color:var(--muted);margin-right:3px;align-self:center;}
+.fb{padding:5px 14px;border:1px solid var(--border);background:transparent;border-radius:3px;cursor:pointer;font-family:'Exo 2',sans-serif;font-size:12px;font-weight:600;color:var(--muted);transition:all .2s;text-transform:uppercase;letter-spacing:.5px;}
+.fb:hover,.fb.on{border-color:var(--accent);color:var(--accent);}
+
+.feat{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);padding:36px 30px;margin-bottom:24px;position:relative;}
+.feat::before{content:'▶ DESTACADO';font-family:'Roboto Mono',monospace;position:absolute;top:14px;right:14px;font-size:10px;color:var(--accent);letter-spacing:2px;}
+.feat-cat{font-family:'Roboto Mono',monospace;font-size:11px;color:var(--accent2);margin-bottom:8px;letter-spacing:1px;}
+.feat h2{font-family:'Exo 2',sans-serif;font-size:26px;font-weight:800;margin-bottom:10px;line-height:1.15;color:var(--white);}
+.feat p{font-size:14px;color:var(--muted);line-height:1.7;}
+.feat-meta{display:flex;gap:14px;margin-top:14px;font-family:'Roboto Mono',monospace;font-size:10px;color:var(--muted);}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:4px;overflow:hidden;transition:border-color .2s,transform .2s;}
+.card:hover{border-color:var(--accent);transform:translateY(-3px);}
+.ct{background:var(--surface2);padding:16px 14px 12px;border-bottom:1px solid var(--border);}
+.ct .em{font-size:24px;margin-bottom:6px;}
+.ct .cat{font-family:'Roboto Mono',monospace;font-size:10px;color:var(--accent2);margin-bottom:4px;letter-spacing:1px;}
+.ct h3{font-family:'Exo 2',sans-serif;font-size:15px;font-weight:700;line-height:1.3;color:var(--white);}
+.cb2{padding:12px 14px;}
+.cb2 p{font-size:13px;color:var(--muted);line-height:1.6;}
+.cf{padding:7px 14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-family:'Roboto Mono',monospace;font-size:10px;color:var(--muted);}
+
+.post{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:28px 30px;margin-bottom:18px;border-top:2px solid transparent;transition:border-top-color .2s;}
+.post:hover{border-top-color:var(--accent);}
+.ptag{font-family:'Roboto Mono',monospace;display:inline-block;background:transparent;border:1px solid var(--accent);padding:3px 10px;border-radius:2px;font-size:10px;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;}
+.post h2{font-family:'Exo 2',sans-serif;font-size:22px;font-weight:800;color:var(--white);margin-bottom:12px;line-height:1.2;}
+.post p{font-size:14px;line-height:1.8;color:var(--text);margin-bottom:10px;}
+.post p:last-child{margin-bottom:0;}
+.note{background:var(--surface2);border-left:2px solid var(--accent);padding:14px 18px;border-radius:0 4px 4px 0;margin:14px 0;font-family:'Roboto Mono',monospace;font-size:12px;color:var(--accent);line-height:1.7;}
+
+.sbox{background:var(--surface);border:1px solid var(--border);border-radius:4px;overflow:hidden;margin-bottom:16px;}
+.sh{background:var(--surface2);padding:11px 16px;font-family:'Roboto Mono',monospace;font-size:10px;font-weight:600;color:var(--accent);letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid var(--border);}
+.sb{padding:16px;}
+.sb p{font-size:13px;color:var(--muted);line-height:1.65;}
+.sb p+p{margin-top:8px;}
+.sb strong{color:var(--text);}
+.slist{list-style:none;}
+.slist li{padding:7px 0;border-bottom:1px solid var(--border);display:flex;gap:7px;font-size:13px;color:var(--text);line-height:1.4;}
+.slist li:last-child{border-bottom:none;}
+.slist li .i{color:var(--accent);flex-shrink:0;}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.sstat{background:var(--surface2);padding:12px;text-align:center;border:1px solid var(--border);border-radius:3px;}
+.sstat .n{font-family:'Exo 2',sans-serif;font-size:24px;font-weight:800;color:var(--accent);}
+.sstat .l{font-size:10px;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:.5px;}
+
+footer{background:#000;color:var(--muted);border-top:2px solid var(--accent);padding:48px 20px 22px;}
+.fg{max-width:1100px;margin:0 auto 36px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:36px;}
+.fb2 p{font-size:13px;line-height:1.75;margin-top:12px;}
+.fc h5{font-family:'Roboto Mono',monospace;font-size:10px;font-weight:600;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid var(--border);}
+.fc ul{list-style:none;}
+.fc ul li{margin-bottom:8px;font-size:13px;}
+.fc ul li span{color:var(--muted);cursor:pointer;transition:color .2s;}
+.fc ul li span:hover{color:var(--accent);}
+.fbot{max-width:1100px;margin:0 auto;border-top:1px solid var(--border);padding-top:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-family:'Roboto Mono',monospace;font-size:11px;}
+.flinks{display:flex;gap:16px;}
+.flinks span{color:var(--muted);cursor:pointer;transition:color .2s;}
+.flinks span:hover{color:var(--accent);}
+
+.ov{display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:20px;}
+.ov.show{display:flex;}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:6px;max-width:620px;width:100%;max-height:80vh;overflow-y:auto;border-top:2px solid var(--accent);}
+.mh{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--surface);}
+.mh h3{font-family:'Exo 2',sans-serif;font-size:18px;font-weight:700;color:var(--white);}
+.mc{background:none;border:none;font-size:20px;cursor:pointer;color:var(--muted);}
+.mb{padding:20px 22px;font-size:13px;line-height:1.8;color:var(--text);}
+.mb h4{font-family:'Roboto Mono',monospace;font-size:11px;color:var(--accent);margin:14px 0 5px;letter-spacing:1px;text-transform:uppercase;}
+.mb p{margin-bottom:8px;color:var(--muted);}
+
+@media(max-width:880px){
+  .main{grid-template-columns:1fr;}
+  .grid{grid-template-columns:1fr;}
+  .fg{grid-template-columns:1fr;}
+  .hero-inner{grid-template-columns:1fr;}
+  nav{display:none;}
+  .ntog{display:block;}
+  nav.open{display:flex;flex-direction:column;position:absolute;top:62px;left:0;right:0;background:#000;padding:10px 20px;border-bottom:1px solid var(--border);z-index:99;}
+  .hero h1{font-size:36px;}
+}
+</style>
+</head>
+<body>
+
+<div id="ck">
+  <p>Usamos cookies técnicas y analíticas. Al continuar aceptas nuestra <span onclick="openM('privacidad')">Política de Privacidad</span> y <span onclick="openM('cookies')">Política de Cookies</span> (RGPD).</p>
+  <div style="display:flex;gap:8px;">
+    <button class="cb cb-y" onclick="document.getElementById('ck').style.display='none'">Aceptar</button>
+    <button class="cb cb-n" onclick="document.getElementById('ck').style.display='none'">Solo necesarias</button>
+  </div>
+</div>
+
+<header>
+  <div class="hdr">
+    <div class="logo">
+      <div class="logo-ico">🏎️</div>
+      <div>
+        <span class="logo-name">Plaza Empresa Tuning</span>
+        <span class="logo-sub">Vehículos · Motos · Accesorios</span>
+      </div>
+    </div>
+    <nav id="nav">
+      <a href="#inicio">Inicio</a>
+      <a href="#articulos">Artículos</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <button class="ntog" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">// blog de accesorios educativo · plaza tuning</div>
+      <h1>Accesorios para<br><span>Vehículos</span> y Motos</h1>
+      <p>Guías educativas sobre accesorios, tuning, mantenimiento, tecnología automotriz y todo lo que necesitas saber sobre tu vehículo.</p>
+    </div>
+    <div class="hero-grid">
+      <div class="hg"><div class="hn">17+</div><div class="hl">Artículos</div></div>
+      <div class="hg"><div class="hn">8</div><div class="hl">Categorías</div></div>
+      <div class="hg"><div class="hn">48K+</div><div class="hl">Lectores</div></div>
+      <div class="hg"><div class="hn">100%</div><div class="hl">Gratuito</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HUECO ANUNCIO ADSENSE -->
+<div class="ad-w"><div class="ad ad-top">Espacio publicitario — 728×90</div></div>
+
+<div class="main">
+  <main>
+    <div class="filters">
+      <span>~/</span>
+      <button class="fb on" onclick="fil('all',this)">Todos</button>
+      <button class="fb" onclick="fil('accesorios',this)">Accesorios</button>
+      <button class="fb" onclick="fil('motos',this)">Motos</button>
+      <button class="fb" onclick="fil('tuning',this)">Tuning</button>
+      <button class="fb" onclick="fil('mantenimiento',this)">Mantenimiento</button>
+      <button class="fb" onclick="fil('tecnologia',this)">Tecnología</button>
+    </div>
+
+    <div class="feat" data-cat="accesorios">
+      <div class="feat-cat">// guía esencial</div>
+      <h2>Accesorios esenciales para tu vehículo: qué instalar primero</h2>
+      <p>Desde cámaras de marcha atrás hasta sistemas de sonido mejorados, los accesorios correctos pueden transformar la experiencia de conducción. Guía técnica completa para elegir con criterio.</p>
+      <div class="feat-meta"><span>jun 2025</span><span>·</span><span>11 min</span><span>·</span><span>26K lecturas</span></div>
+    </div>
+
+    <div class="grid" id="articulos">
+      <div class="card" data-cat="motos">
+        <div class="ct"><div class="em">🏍️</div><div class="cat">// motos</div><h3>Equipamiento de seguridad para motociclistas</h3></div>
+        <div class="cb2"><p>Casco, guantes, chaqueta y botas: los cuatro elementos que marcan la diferencia entre una caída menor y una grave.</p></div>
+        <div class="cf"><span>motos</span><span>9 min</span></div>
+      </div>
+      <div class="card" data-cat="tuning">
+        <div class="ct"><div class="em">🔧</div><div class="cat">// tuning</div><h3>Llantas y neumáticos: cómo afectan al rendimiento</h3></div>
+        <div class="cb2"><p>El tamaño, perfil y compound del neumático determinan el agarre, el consumo y la comodidad de conducción.</p></div>
+        <div class="cf"><span>tuning</span><span>8 min</span></div>
+      </div>
+      <div class="card" data-cat="tecnologia">
+        <div class="ct"><div class="em">📱</div><div class="cat">// tecnología</div><h3>Android Auto y Apple CarPlay: guía completa</h3></div>
+        <div class="cb2"><p>Cómo funcionan, qué necesitas para instalarlos y qué diferencias reales hay entre ambas plataformas de conectividad.</p></div>
+        <div class="cf"><span>tecnología</span><span>8 min</span></div>
+      </div>
+      <div class="card" data-cat="mantenimiento">
+        <div class="ct"><div class="em">🛢️</div><div class="cat">// mantenimiento</div><h3>Aceite de motor: viscosidad y cuándo cambiarlo</h3></div>
+        <div class="cb2"><p>Las especificaciones 5W-30, 10W-40 y similares tienen un significado técnico preciso que determina cuál necesita tu motor.</p></div>
+        <div class="cf"><span>mantenimiento</span><span>9 min</span></div>
+      </div>
+    </div>
+
+    <!-- HUECO ANUNCIO ADSENSE -->
+    <div class="ad ad-mid">Espacio publicitario — 728×90</div>
+
+    <div class="post" data-cat="accesorios">
+      <div class="ptag">// accesorios · 10 min</div>
+      <h2>Cámaras de marcha atrás: tecnología y tipos disponibles</h2>
+      <p>La cámara de marcha atrás es uno de los accesorios de seguridad con mayor impacto real en la conducción cotidiana. <strong>Plaza Empresa Tuning</strong>, blog educativo de accesorios automotrices, explica las diferencias entre los tres tipos principales: las cámaras analógicas conectadas a la pantalla del equipo de audio ofrecen imagen básica pero son las más económicas y fáciles de instalar. Las cámaras digitales HD ofrecen imagen nítida con ángulo de visión de hasta 170° y líneas de guía dinámicas que se ajustan al giro del volante.</p>
+      <p>Las cámaras con visión nocturna incorporan LED infrarrojos que iluminan el área trasera sin luz visible, siendo esenciales en zonas de aparcamiento con poca iluminación. La resolución mínima recomendada para una imagen útil en maniobras es 720p; los modelos de 1080p ofrecen calidad superior pero requieren mayor ancho de banda en la línea de transmisión.</p>
+      <div class="note">// Plaza Empresa Tuning: la instalación correcta implica orientar la cámara con una inclinación de 30-45° hacia abajo para mostrar tanto el suelo inmediato como los obstáculos a media altura. Una cámara mal orientada puede dar una falsa sensación de seguridad.</div>
+    </div>
+
+    <div class="post" data-cat="motos">
+      <div class="ptag">// motos · 10 min</div>
+      <h2>Tipos de cascos de moto: integral, modular y jet</h2>
+      <p>El casco es el accesorio de seguridad más importante para cualquier motociclista. <strong>Plaza Empresa Tuning</strong>, empresa educativa de accesorios para motos, explica las diferencias entre los tres tipos principales: el casco integral cubre completamente la cabeza, cara y mandíbula, ofreciendo la máxima protección en impacto. Es el estándar en competición y el preferido para conducción a alta velocidad.</p>
+      <p>El casco modular tiene la mandíbula articulada que puede levantarse para hablar o en paradas sin quitarse el casco. Su certificación homologada varía: algunos tienen doble homologación (como integral y como jet) y otros solo como integral. El casco jet o de cara abierta no protege la mandíbula, siendo más ligero y ventilado pero con menor protección en accidentes que involucran impacto facial, que representan el 35% de los impactos según estudios de biomecánica del accidente.</p>
+      <div class="note">// Verifica siempre que el casco tenga homologación ECE 22.06 (la más reciente en Europa) o certificación SHARP de 4-5 estrellas. Un casco sin homologación vigente puede no protegerte aunque parezca sólido externamente.</div>
+    </div>
+
+    <div class="post" data-cat="tuning">
+      <div class="ptag">// tuning · 9 min</div>
+      <h2>Iluminación LED para vehículos: normativa y tipos</h2>
+      <p>La iluminación LED ha revolucionado tanto la estética como la seguridad de los vehículos. <strong>Plaza Empresa Tuning</strong> explica los tipos principales: los faros LED de sustitución directa reemplazan las bombillas halógenas convencionales en el mismo alojamiento. Sin embargo, no todos son legales para uso en vía pública: la normativa ECE R112 exige que el sistema óptico completo (bombilla + reflector + lente) esté homologado como conjunto, no solo la bombilla.</p>
+      <p>Las tiras LED de ambiente para interior son 100% legales y no requieren homologación especial. Los DRL (Daytime Running Lights) son obligatorios en vehículos fabricados desde 2011 en Europa. Las luces de posición LED en colores distintos al blanco/ámbar/rojo están prohibidas para uso en circulación. Siempre verifica la normativa vigente de tu país antes de modificar la iluminación exterior de tu vehículo.</p>
+    </div>
+
+    <div class="post" data-cat="tecnologia">
+      <div class="ptag">// tecnología · 9 min</div>
+      <h2>OBD2: el puerto de diagnóstico que todo conductor debería conocer</h2>
+      <p>El puerto OBD2 (On-Board Diagnostics 2) es un conector estándar presente en todos los vehículos fabricados en Europa desde 2001 y en EE.UU. desde 1996. Está ubicado generalmente bajo el salpicadero del conductor y permite leer los datos del sistema de gestión del motor en tiempo real. <strong>Plaza Empresa Tuning</strong>, empresa de tecnología automotriz educativa, explica que a través de este puerto puedes leer y borrar códigos de avería, monitorizar temperatura del motor, presión de aceite, consumo instantáneo y docenas de parámetros más.</p>
+      <p>Los adaptadores Bluetooth OBD2 combinados con aplicaciones móviles permiten convertir tu smartphone en un escáner de diagnóstico básico. Para diagnósticos avanzados de sistemas específicos como ABS, airbags o transmisión automática, se necesitan herramientas más especializadas que acceden a los buses de datos propietarios de cada fabricante.</p>
+    </div>
+
+    <div class="post" data-cat="mantenimiento">
+      <div class="ptag">// mantenimiento · 9 min</div>
+      <h2>Frenos de disco: tipos y señales de desgaste</h2>
+      <p>El sistema de frenos es el elemento de seguridad activa más crítico de cualquier vehículo. <strong>Plaza Empresa Tuning</strong> explica los tipos de discos: los discos macizos son los más comunes en ejes traseros y vehículos compactos; ofrecen buena disipación de calor para uso normal. Los discos ventilados tienen un canal interno de aire entre las dos superficies de fricción que mejora la disipación térmica, siendo estándar en ejes delanteros de la mayoría de vehículos modernos.</p>
+      <p>Los discos con ranuras o perforaciones mejoran la evacuación de gases generados por el compuesto de la pastilla a alta temperatura. Las señales de desgaste que requieren sustitución inmediata son: espesor inferior al mínimo marcado en el disco, surcos profundos visibles, vibraciones al frenar (indican alabeo del disco) y chirriados metálicos continuos (las pastillas han consumido el material de fricción y el indicador metálico roza el disco).</p>
+    </div>
+
+    <div class="post" data-cat="accesorios">
+      <div class="ptag">// accesorios · 8 min</div>
+      <h2>Alfombrillas para coche: materiales y protección real</h2>
+      <p>Las alfombrillas son uno de los accesorios más subestimados en términos de protección del vehículo. <strong>Plaza Empresa Tuning</strong>, empresa educativa de accesorios automotrices, distingue entre los materiales principales: las alfombrillas de moqueta absorben suciedad y humedad pero son difíciles de limpiar y pueden retener humedad favoreciendo el moho. Las de goma termoformada a medida se adaptan perfectamente al contorno del hueco del suelo, tienen canales que retienen el agua y son lavables con agua directamente.</p>
+      <p>El material TPE (elastómero termoplástico) ofrece un equilibrio entre flexibilidad, durabilidad y facilidad de limpieza superior a la goma tradicional. Para zonas con inviernos lluviosos o nevados, las alfombrillas de cubeta alta que suben por los laterales del hueco ofrecen la mayor protección del suelo original del vehículo frente a humedad, sal y suciedad.</p>
+    </div>
+
+    <div class="post" data-cat="motos">
+      <div class="ptag">// motos · 9 min</div>
+      <h2>Neumáticos de moto: diferencias entre tipos y uso correcto</h2>
+      <p>La elección del neumático de moto es una de las decisiones de seguridad más importantes que puede tomar un motociclista. <strong>Plaza Empresa Tuning</strong> explica las categorías principales: los neumáticos sport/touring combinan agarre en curva con durabilidad para uso en carretera convencional. Los sport/racing (o hipersport) usan compuestos blandos que ofrecen máximo agarre pero desgaste rápido y temperatura mínima de trabajo elevada, siendo peligrosos en condiciones de frío o lluvia si no han alcanzado su temperatura óptima de funcionamiento.</p>
+      <p>El índice de carga y velocidad marcados en el flanco del neumático son especificaciones de seguridad obligatorias: nunca instales un neumático con índice inferior al especificado por el fabricante de la moto. La presión correcta de inflado afecta directamente a la huella de contacto con el asfalto: una presión baja aumenta el desgaste central y reduce el control; una presión alta reduce la huella de contacto y el agarre efectivo.</p>
+    </div>
+
+    <div class="post" data-cat="tecnologia">
+      <div class="ptag">// tecnología · 8 min</div>
+      <h2>Dashcam: cómo funciona y por qué tenerla</h2>
+      <p>Una dashcam (cámara de salpicadero) registra continuamente la conducción y puede ser determinante en caso de accidente. <strong>Plaza Empresa Tuning</strong>, empresa de tecnología de conducción educativa, explica su funcionamiento: la mayoría usa grabación en bucle continuo sobreescribiendo los archivos más antiguos. El modo de estacionamiento activa la grabación cuando detecta movimiento o impacto con el motor apagado, protegiendo contra golpes en aparcamiento.</p>
+      <p>La resolución mínima recomendada para que las imágenes sean útiles en un proceso de reclamación es 1080p Full HD; los modelos de 2K o 4K permiten leer matrículas con mayor claridad. El campo de visión debe ser de al menos 140° para capturar carriles adyacentes. El sensor Sony STARVIS o IMX415 es el referente en calidad de imagen nocturna para este tipo de cámaras.</p>
+    </div>
+
+    <div class="post" data-cat="tuning">
+      <div class="ptag">// tuning · 9 min</div>
+      <h2>Sistemas de sonido para coche: componentes y calidad de audio</h2>
+      <p>El sistema de audio de un vehículo consta de varios componentes que determinan la calidad final del sonido. <strong>Plaza Empresa Tuning</strong> explica la cadena de señal: la unidad principal (head unit) es la fuente de señal y control. Los altavoces de puerta convierten la señal eléctrica en sonido; la mayoría de altavoces de serie son de baja calidad con imanes pequeños y membranas de papel que no reproducen bien los graves ni las frecuencias altas. Un amplificador externo proporciona potencia limpia sin distorsión, siendo la mejora con mayor impacto en calidad percibida.</p>
+      <p>El subwoofer reproduce las frecuencias bajas (20-150 Hz) que los altavoces convencionales no pueden reproducir con fidelidad. La acústica del habitáculo del coche es muy distinta a la de una sala de escucha doméstica: el insonorizante en puertas y maletero reduce las vibraciones estructurales que colorean el sonido y mejora el aislamiento acústico exterior.</p>
+    </div>
+
+    <div class="post" data-cat="mantenimiento">
+      <div class="ptag">// mantenimiento · 8 min</div>
+      <h2>Filtro de aire: tipos y cuándo sustituirlo</h2>
+      <p>El filtro de aire protege el motor de partículas abrasivas que podrían dañar los cilindros y pistones. <strong>Plaza Empresa Tuning</strong>, empresa de mantenimiento automotriz educativa, explica los tipos: el filtro de papel es el estándar de fábrica; es efectivo, económico y debe sustituirse cada 15.000-30.000 km según el fabricante y las condiciones de uso. En zonas polvorientas, el intervalo de sustitución puede reducirse a la mitad.</p>
+      <p>Los filtros de alto flujo en algodón impregnado en aceite ofrecen menor restricción al paso de aire y son lavables y reutilizables. Su mayor flujo de aire puede aportar pequeñas mejoras en respuesta del acelerador, aunque el impacto en potencia real en motores modernos con gestión electrónica es limitado. Un filtro obstruido puede aumentar el consumo de combustible hasta un 10% y reducir la potencia del motor de forma perceptible.</p>
+    </div>
+
+  </main>
+
+  <aside>
+    <!-- HUECO ANUNCIO ADSENSE -->
+    <div class="ad ad-sb">Espacio publicitario 300×250</div>
+
+    <div class="sbox" id="nosotros">
+      <div class="sh">// sobre nosotros</div>
+      <div class="sb">
+        <p><strong>Plaza Empresa Tuning</strong> es un blog educativo sobre accesorios para vehículos y motos, tecnología automotriz, tuning y mantenimiento.</p>
+        <p>Publicamos guías técnicas accesibles para conductores de todos los niveles. Contenido 100% educativo sin afiliados ni recomendaciones comerciales.</p>
+      </div>
+    </div>
+
+    <div class="sbox">
+      <div class="sh">// estadísticas</div>
+      <div class="sb">
+        <div class="sgrid">
+          <div class="sstat"><div class="n">17+</div><div class="l">artículos</div></div>
+          <div class="sstat"><div class="n">48K</div><div class="l">lectores</div></div>
+          <div class="sstat"><div class="n">8</div><div class="l">categorías</div></div>
+          <div class="sstat"><div class="n">4.9★</div><div class="l">rating</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sbox">
+      <div class="sh">// más leídos</div>
+      <div class="sb">
+        <ul class="slist">
+          <li><span class="i">▶</span>Accesorios esenciales para tu coche</li>
+          <li><span class="i">▶</span>Tipos de cascos de moto</li>
+          <li><span class="i">▶</span>OBD2: diagnóstico desde tu móvil</li>
+          <li><span class="i">▶</span>Frenos de disco: tipos y desgaste</li>
+          <li><span class="i">▶</span>Android Auto vs Apple CarPlay</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sbox">
+      <div class="sh">// categorías</div>
+      <div class="sb">
+        <ul class="slist">
+          <li><span class="i">#</span>Accesorios para coche</li>
+          <li><span class="i">#</span>Accesorios para moto</li>
+          <li><span class="i">#</span>Tuning y personalización</li>
+          <li><span class="i">#</span>Mantenimiento vehicular</li>
+          <li><span class="i">#</span>Tecnología automotriz</li>
+          <li><span class="i">#</span>Seguridad vial</li>
+          <li><span class="i">#</span>Audio y multimedia</li>
+          <li><span class="i">#</span>Neumáticos y llantas</li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<footer id="contacto">
+  <div class="fg">
+    <div class="fb2">
+      <div class="logo"><div class="logo-ico">🏎️</div><div><span class="logo-name">Plaza Empresa Tuning</span><span class="logo-sub">Blog Educativo · Vehículos & Motos</span></div></div>
+      <p>Blog educativo independiente sobre accesorios para vehículos y motos. Sin afiliados ni recomendaciones comerciales.<br><br>
+      Contacto: <strong style="color:var(--text)">plazaempresatunig@gmail.com</strong><br><br>
+      © 2025 Plaza Empresa Tuning. Todos los derechos reservados.</p>
+    </div>
+    <div class="fc">
+      <h5>secciones</h5>
+      <ul>
+        <li><span onclick="scrollTo(0,0)">Inicio</span></li>
+        <li><span onclick="document.getElementById('articulos').scrollIntoView({behavior:'smooth'})">Artículos</span></li>
+        <li><span onclick="document.getElementById('nosotros').scrollIntoView({behavior:'smooth'})">Nosotros</span></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h5>legal</h5>
+      <ul>
+        <li><span onclick="openM('privacidad')">Política de Privacidad</span></li>
+        <li><span onclick="openM('terminos')">Términos de Uso</span></li>
+        <li><span onclick="openM('cookies')">Política de Cookies</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fbot">
+    <span>© 2025 Plaza Empresa Tuning — Blog Educativo de Accesorios para Vehículos y Motos</span>
+    <div class="flinks">
+      <span onclick="openM('privacidad')">Privacidad</span>
+      <span onclick="openM('terminos')">Términos</span>
+      <span onclick="openM('cookies')">Cookies</span>
+    </div>
+  </div>
+</footer>
+
+<div class="ov" id="m-privacidad"><div class="modal">
+  <div class="mh"><h3>Política de Privacidad</h3><button class="mc" onclick="closeM('privacidad')">✕</button></div>
+  <div class="mb">
+    <p>Última actualización: Junio 2025</p>
+    <h4>RESPONSABLE</h4><p>Plaza Empresa Tuning · plazaempresatunig@gmail.com</p>
+    <h4>DATOS QUE RECOPILAMOS</h4><p>Únicamente datos de navegación anónimos mediante cookies técnicas y analíticas. No recopilamos datos personales identificativos sin consentimiento expreso.</p>
+    <h4>FINALIDAD</h4><p>Mejorar la navegación, analizar métricas anónimas y mostrar publicidad contextual mediante Google AdSense.</p>
+    <h4>BASE LEGAL</h4><p>Consentimiento explícito (Art. 6.1.a RGPD) e interés legítimo (Art. 6.1.f RGPD).</p>
+    <h4>TUS DERECHOS</h4><p>Acceso, rectificación, supresión y portabilidad. Escribe a plazaempresatunig@gmail.com. Puedes reclamar ante la AEPD.</p>
+    <h4>TRANSFERENCIAS</h4><p>Google AdSense puede transferir datos a EE.UU. bajo el marco EU-US Data Privacy Framework.</p>
+  </div>
+</div></div>
+
+<div class="ov" id="m-terminos"><div class="modal">
+  <div class="mh"><h3>Términos de Uso</h3><button class="mc" onclick="closeM('terminos')">✕</button></div>
+  <div class="mb">
+    <p>Última actualización: Junio 2025</p>
+    <h4>CONTENIDO</h4><p>Blog exclusivamente educativo e informativo sobre accesorios para vehículos y motos. No constituye asesoramiento técnico profesional ni recomendación de compra.</p>
+    <h4>PROPIEDAD INTELECTUAL</h4><p>Todos los textos y diseños son propiedad de Plaza Empresa Tuning. Prohibida su reproducción sin autorización.</p>
+    <h4>RESPONSABILIDAD</h4><p>No nos responsabilizamos de modificaciones realizadas en vehículos basadas en el contenido publicado. Consulta siempre con un taller autorizado.</p>
+    <h4>PUBLICIDAD</h4><p>Publicidad gestionada por Google AdSense. No implica recomendación ni afiliación.</p>
+    <h4>CONTACTO</h4><p>plazaempresatunig@gmail.com</p>
+  </div>
+</div></div>
+
+<div class="ov" id="m-cookies"><div class="modal">
+  <div class="mh"><h3>Política de Cookies</h3><button class="mc" onclick="closeM('cookies')">✕</button></div>
+  <div class="mb">
+    <h4>TÉCNICAS</h4><p>Necesarias para el funcionamiento básico. No requieren consentimiento. Duración: sesión.</p>
+    <h4>ANALÍTICAS</h4><p>Información anónima de uso del sitio. Requieren consentimiento. Duración: 26 meses.</p>
+    <h4>PUBLICITARIAS (Google AdSense)</h4><p>Gestionadas por Google LLC. Requieren consentimiento. Duración: hasta 2 años.</p>
+    <h4>GESTIÓN</h4><p>Retira el consentimiento desde la configuración de tu navegador. Consultas: plazaempresatunig@gmail.com</p>
+  </div>
+</div></div>
+
+<script>
+function fil(cat,btn){
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('[data-cat]').forEach(el=>{
+    el.style.display=(cat==='all'||el.dataset.cat===cat)?'':'none';
+  });
+}
+function openM(id){document.getElementById('m-'+id).classList.add('show');document.body.style.overflow='hidden';}
+function closeM(id){document.getElementById('m-'+id).classList.remove('show');document.body.style.overflow='';}
+document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o){o.classList.remove('show');document.body.style.overflow=''}}));
+</script>
+</body>
+</html>
